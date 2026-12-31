@@ -1,25 +1,49 @@
-<div class="relative bg-white m-auto p-20">
-	<h2 class="p-10 text-center text-3xl leading-9 font-extrabold text-gray-900 sm:text-4xl sm:leading-10">
-		Go Paperless with Snap!Clerk
-	</h2>
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
 
-	<img src="{{- (resources.Get "images/snapclerk-from-skyclerk.png").Permalink -}}" alt="Upload Receipts" />
+  Snap!Clerk, on the field of highlighter yellow it has in the apps.
+*/ -}}
+<section class="band surface-sun" id="snapclerk">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack" style="--gap: 22px">
+        <h2 class="t-title">Go Paperless with Snap!Clerk</h2>
+        <p class="t-lead">With Snap!Clerk we turn your receipts into data. Get paper off your desk and onto your ledger.</p>
 
-	<p class="mt-10 text-2xl text-gray-500 text-center w-full">
-		With Snap!Clerk we turn your receipts into data. Get paper off your desk and onto your ledger.
-	</p>
+        <ol class="steps-3">
+          <li>
+            <span class="t-day">1</span>
+            <div>
+              <h3 class="t-name">Snap the receipt</h3>
+              <p class="t-small">A photo or a PDF. Crumpled is fine.</p>
+            </div>
+          </li>
+          <li>
+            <span class="t-day">2</span>
+            <div>
+              <h3 class="t-name">We read it</h3>
+              <p class="t-small">Who, when, how much and what for.</p>
+            </div>
+          </li>
+          <li>
+            <span class="t-day">3</span>
+            <div>
+              <h3 class="t-name">It lands in your ledger</h3>
+              <p class="t-small">With the receipt attached, ready for tax time.</p>
+            </div>
+          </li>
+        </ol>
 
-	<p class="mt-10 text-xl text-gray-400 text-center w-full">
-		Checkout our <a href="https://www.youtube.com/watch?v=vmcvan_sHUw" target="_blank" title="Snap!Clerk in action">Youtube</a> channel to see Snap!Clerk in action.
-	</p>
+        <p class="t-body">
+          Checkout our <a class="link" href="https://www.youtube.com/watch?v=vmcvan_sHUw" target="_blank" rel="noopener" title="Snap!Clerk in action">Youtube</a> channel to see Snap!Clerk in action.
+        </p>
+      </div>
 
-	<div class="flex flex-row justify-center flex-wrap mt-16 w-full">
-		<a href="https://apps.apple.com/us/app/skyclerk-bookkeeping-and-accounting/id483718116" class="block lg:w-1/4 p-5">
-			<img src="{{- (resources.Get "images/app-store.png").Permalink -}}" alt="Skyclerk in Apple Store" class="h-16" />
-		</a>
-
-		<a href="https://play.google.com/store/apps/details?id=com.cloudmanic.skyclerk" class="block lg:w-1/4 p-5">
-			<img src="{{- (resources.Get "images/google-play.png").Permalink -}}" alt="Skyclerk in Google Android Store" class="h-16" />
-		</a>
-	</div>
-</div>
+      <div class="phone snap-phone">
+        {{ partial "shot.html" (dict "name" "iphone-snapclerk" "alt" "Snap!Clerk on an iPhone: Snap it. We’ll do the typing. A list of receipts that were sent in and read." "widths" (slice 360 660 960) "sizes" "330px") }}
+      </div>
+    </div>
+  </div>
+</section>

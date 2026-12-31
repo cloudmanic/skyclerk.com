@@ -1,1 +1,9 @@
-{{ define "main" }} {{- partial "home/body.html" . -}} {{ end }}
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  A copy of the home page that speaks to one trade, such as realtors. The page names the trade in `for_call_out`.
+*/ -}}
+{{ define "hero" }}{{ partial "home/hero.html" . }}{{ end }}
+{{ define "main" }}{{ partial "home/body.html" . }}{{ end }}

@@ -1,20 +1,16 @@
-<div class="box">
-	<div class="header">
-		<h3>Categories</h3>
-	</div>
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
 
-	<div class="body">
-		<ul>
-			<li>
-				<a href="/blog">All Posts</a>
-			</li>
-
-			{{ range $key, $value := .Site.Taxonomies.categories }}
-			<li class="capitalize">
-				<a href="{{ $.Site.BaseURL }}/blog/{{ $key | urlize }}">{{ $key | humanize }} ({{ len $value }})</a>
-			</li>
-			{{ end }}
-
-		</ul>
-	</div>
+  The categories of the blog as a list, for the side of a post.
+*/ -}}
+<div class="side-group">
+  <h2 class="t-headline">Categories</h2>
+  <ul class="rows">
+    <li><a href="{{ "blog/" | relURL }}"><span>All Posts</span>{{ partial "icon.html" (dict "name" "chevron") }}</a></li>
+    {{- range .Site.Taxonomies.categories.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}"><span>{{ .Page.LinkTitle }}</span><span class="count">{{ .Count }}</span></a></li>
+    {{- end }}
+  </ul>
 </div>

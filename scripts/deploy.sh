@@ -4,18 +4,13 @@
 # Author(s): Spicer Matthews (spicer@skyclerk.com)
 # Copyright: 2020 Cloudmanic Labs, LLC. All rights reserved.
 #
-# Deploy the entire app (frontend and backend). We do some compiling locally and then deploy.
+# Build the site into docs/ and push it. GitHub Pages serves docs/ from master.
 
-# Run local server
 pushd ../
 
-# Build tailwind
-export NODE_ENV=production
-npx tailwindcss build assets/css/style.css -o assets/css/build.css
-
-# Build HTML
+# Build HTML. Old files with stale fingerprints in their names are removed.
 #hugo --minify // TODO(spicer): this messes up the SVG for twitter logo
-hugo
+hugo --cleanDestinationDir
 
 # Commit to Git
 git add -A .

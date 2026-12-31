@@ -1,0 +1,22 @@
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The categories of the blog in one line, above a list of posts. The one in view is marked with the highlighter.
+*/ -}}
+{{- $here := . -}}
+<ul class="choices" aria-label="Categories">
+  <li>
+    <a class="t-choice" href="{{ "blog/" | relURL }}"{{ if eq $here.Kind "section" }} aria-current="page"{{ end }}>
+      {{- if eq $here.Kind "section" }}<span class="marked">All Posts</span>{{ else }}All Posts{{ end -}}
+    </a>
+  </li>
+  {{- range .Site.Taxonomies.categories.Alphabetical }}
+  <li>
+    <a class="t-choice" href="{{ .Page.RelPermalink }}"{{ if eq $here .Page }} aria-current="page"{{ end }}>
+      {{- if eq $here .Page }}<span class="marked">{{ .Page.LinkTitle }}</span>{{ else }}{{ .Page.LinkTitle }}{{ end -}}
+    </a>
+  </li>
+  {{- end }}
+</ul>

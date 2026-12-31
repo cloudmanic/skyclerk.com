@@ -1,0 +1,23 @@
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  Three chosen posts from the blog.
+*/ -}}
+<section class="band" style="padding-top: 0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="t-title">From the blog</h2>
+      <p class="t-lead">Here is the latest news from our company blog.</p>
+    </div>
+
+    <div class="post-grid">
+      {{- range slice "/blog/construction-contractor-pricing-explained" "/blog/skyclerk-3-0-has-arrived-crazy-fast-bookkeeping-software" "/blog/if-you-run-a-small-business-park-in-the-back-of-the-parking-lot" }}
+      {{- with site.GetPage . }}{{ partial "blog/card.html" (dict "page" .) }}{{ end }}
+      {{- end }}
+    </div>
+
+    <p style="margin-top: 36px"><a class="more" href="{{ "blog/" | relURL }}">All posts {{ partial "pen.html" "arrow" }}</a></p>
+  </div>
+</section>

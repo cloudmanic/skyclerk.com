@@ -1,0 +1,27 @@
+#
+# Date: 2026-12-31
+# Author: Spicer Matthews (spicer@skyclerk.com)
+# Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+#
+# The people who write the blog, by the `author` key of a post.
+#
+
+[spicer-matthews]
+name = "Spicer Matthews"
+url = "https://twitter.com/spicermatthews"
+image = "images/users/spicer-boat.jpg"
+
+[abby-bull]
+name = "Abby Bull"
+url = "https://www.linkedin.com/in/abby-bull-0598a01b1/"
+image = "images/users/abby-bull.jpeg"
+
+[emily-bezak]
+name = "Emily Bezak"
+url = "https://www.emilybezak.com"
+image = "images/users/emily-bezak.png"
+
+[carolina-matthews]
+name = "Carolina Matthews"
+url = "https://twitter.com/gordulina"
+image = "images/users/carolina-matthews.jpeg"

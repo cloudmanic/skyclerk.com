@@ -1,0 +1,19 @@
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  A mark made with the pen. Each one is two to four passes of different pressure, so it reads as drawn by hand.
+  Call it with the name of the mark: loop, arrow, pointer, underline or tick.
+*/ -}}
+{{- if eq . "loop" -}}
+<svg class="pen pen-loop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 7 C30 -3 -1 22 3 54" stroke-width="2.1"/><path d="M3 54 C7 86 36 102 64 96" stroke-width="2.8"/><path d="M64 96 C92 90 103 62 97 37" stroke-width="2.4"/><path d="M97 37 C92 13 64 0 36 10" stroke-width="1.8"/></svg>
+{{- else if eq . "arrow" -}}
+<svg class="pen pen-arrow" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 9 Q12 5 24.1 8" stroke-width="2.1"/><path d="M16.3 9.9 L24.1 8 L18.1 2.1" stroke-width="1.6"/></svg>
+{{- else if eq . "pointer" -}}
+<svg class="pen pen-pointer" viewBox="0 0 80 50" aria-hidden="true"><path d="M4 8 C30 2 58 10 70 40" stroke-width="2.6"/><path d="M61.4 33.5 L70 40 L71.5 28.6" stroke-width="2.1"/></svg>
+{{- else if eq . "underline" -}}
+<svg class="pen pen-underline" viewBox="0 0 36 12" aria-hidden="true"><path d="M1 4 C9 1.5 21.6 6 35 2.5" stroke-width="2.5"/><path d="M3.6 8 C14.4 6 25.2 9.5 33.5 6.5" stroke-width="1.8"/></svg>
+{{- else if eq . "tick" -}}
+<svg class="pen pen-tick" viewBox="0 0 22 18" aria-hidden="true"><path d="M2 10 L7 16" stroke-width="2.9"/><path d="M7 16 C9 9 14 4 20 1" stroke-width="2.2"/></svg>
+{{- end -}}
