@@ -1600,6 +1600,49 @@ a.tag:hover {
   .prose .alignleft { float: none; max-width: 100%; margin: 0 0 16px; }
 }
 
+/* Screenshots in a post. The device frame gives each one its edge, so the picture has no border of its own. */
+.prose .shots img {
+  margin: 0;
+  border: 0;
+}
+.prose .shots > * + * {
+  margin-top: 14px;
+}
+/* A hand note that names the shot under it, such as "then" and "now". */
+.prose .shots > p {
+  margin-top: 34px;
+  padding-left: 6px;
+  rotate: -2deg;
+  transform-origin: left;
+}
+.prose .shots > p:first-child {
+  margin-top: 0;
+}
+.prose .shots > p + * {
+  margin-top: 10px;
+}
+.prose .shots .tablet {
+  max-width: 640px;
+  margin-inline: auto;
+}
+/* A slate table for phones to lie on, as on the home page. */
+.prose .shots-stage {
+  padding: clamp(18px, 5vw, 40px) clamp(14px, 6vw, 60px);
+  background: var(--slate);
+}
+.prose .shots-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 4vw, 34px);
+}
+/* A browser and a phone standing on one line, each at its true shape. */
+.prose .shots-duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21%;
+  align-items: end;
+  gap: 4%;
+}
+
 .share {
   margin-top: 44px;
   padding-top: 18px;
