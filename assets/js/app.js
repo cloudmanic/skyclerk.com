@@ -29,9 +29,6 @@ var app = new Vue({
     // Stores search results.
     searchResults: [],
 
-    // Show mobile menu or not
-		showMobileMenu: false,
-
     // Contact Form fields.
     contactSubmitting: false,
     contactTurnstileToken: "",
@@ -99,11 +96,6 @@ var app = new Vue({
       e.preventDefault();
     },
 
-		// Mobile menu open
-    mobileMenuToggle: function () {
-			this.showMobileMenu = !this.showMobileMenu;
-    },
-
     // Load Cloudflare only on the support form, after Vue owns the widget container.
     loadContactTurnstile: function() {
       var that = this;
@@ -126,7 +118,7 @@ var app = new Vue({
           sitekey: siteKey,
           action: "support_contact",
           size: "flexible",
-          theme: "light",
+          theme: "auto",
           "response-field": false,
           // Hold the verified token until expiry or the next submission attempt.
           callback: function(token) {

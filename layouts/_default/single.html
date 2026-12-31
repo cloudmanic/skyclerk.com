@@ -1,24 +1,22 @@
-{{ define "main" }}
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
 
-<div class="min-h-screen bg-white">
-	{{- partial "nav/main.html" . -}}
-
-	<div class="py-10">
-
-		<main>
-
-			<div class="single-page">
-				{{- .Content -}}
-			</div>
-
-		</main>
-
-	</div>
+  A plain page of text, such as the terms. The page's own first heading moves up into the hero,
+  so it is not shown twice.
+*/ -}}
+{{ define "hero" }}
+{{- $heading := index (findRE `(?s)^\s*<h1[^>]*>.*?</h1>` .Content 1) 0 -}}
+<div class="wrap wrap-narrow hero-body">
+  <h1 class="t-title">{{ if $heading }}{{ $heading | plainify | htmlUnescape | strings.TrimSpace }}{{ else }}{{ .Title }}{{ end }}</h1>
 </div>
+{{ end }}
 
-
-{{- partial "footer-signup.html" . -}}
-{{- partial "footer.html" . -}}
-
-
+{{ define "main" }}
+<div class="wrap wrap-narrow band band-tight">
+  <div class="prose">
+    {{ replaceRE `(?s)^\s*<h1[^>]*>.*?</h1>` "" .Content 1 | safeHTML }}
+  </div>
+</div>
 {{ end }}

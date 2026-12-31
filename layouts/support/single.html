@@ -1,72 +1,50 @@
-{{ define "main" }}
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
 
-<div class="min-h-screen bg-white">
-	{{- partial "nav/main.html" . -}}
-
-	<div class="py-10">
-
-		<main>
-
-			<div class="blog">
-
-				<div class="w-1/3 px-10">
-
-					{{ if .Params.supportCategories }}
-					{{ range $key, $row := .Params.supportCategories }}
-					<div class="box">
-						<div class="header">
-							<h3>{{- $row -}}</h3>
-						</div>
-
-						<div class="body">
-							<ul>
-								{{ $posts := index $.Site.Taxonomies.supportCategories ($row | urlize)  }}
-								{{ range $key2, $row2 := $posts }}
-								<li>
-									<a href="{{ $row2.Permalink }}">{{ $row2.Title }}</a>
-								</li>
-								{{ end }}
-							</ul>
-						</div>
-					</div>
-					{{ end }}
-					{{ end }}
-
-
-					{{- partial "blog/follow-us.html" . -}}
-				</div>
-
-				<div class="cont">
-
-					<h1 class="text-2xl py-5 leading-7 font-semibold text-gray-900">{{ .Title }}</h1>
-
-					<div class="pb-6">
-						{{ if .Params.supportCategories }}
-						<p class="text-sm leading-5 font-medium text-gray-300 mr-40">
-							{{- range .Params.supportCategories -}}
-							{{- . -}}
-							{{- end -}}
-						</p>
-						{{end}}
-					</div>
-
-					<div class="blog-body">
-						{{ .Content }}
-					</div>
-
-				</div>
-
-
-			</div>
-
-		</main>
-
-	</div>
+  One help article, with the other articles of its category beside it.
+*/ -}}
+{{ define "hero" }}
+<div class="wrap hero-body">
+  <a class="crumb" href="{{ "support/" | relURL }}">{{ partial "icon.html" (dict "name" "back") }} Support</a>
+  <h1 class="t-title" style="max-width: 900px">{{ .Title }}</h1>
+  {{- with .Params.supportCategories }}
+  <p class="tags" style="padding-top: 6px">{{ range . }}<span class="tag">{{ . }}</span> {{ end }}</p>
+  {{- end }}
 </div>
+{{ end }}
 
+{{ define "main" }}
+{{- $here := . -}}
+<div class="wrap band band-tight article-layout article-layout-flip">
+  <article>
+    <div class="prose">
+      {{ .Content }}
+    </div>
 
-{{- partial "footer-signup.html" . -}}
-{{- partial "footer.html" . -}}
+    <div class="help-ask" style="max-width: 720px">
+      <div>
+        <h2 class="t-headline">Still stuck?</h2>
+        <p class="t-body" style="margin-top: 6px">We respond to most emails within a few mins during business hours.</p>
+      </div>
+      <a class="pill pill-main" href="{{ "support/contact-us/" | relURL }}">Contact Us</a>
+    </div>
+  </article>
 
+  <aside class="side">
+    {{- range .GetTerms "supportcategories" }}
+    <div class="side-group">
+      <h2 class="t-headline">{{ .LinkTitle }}</h2>
+      <ul class="rows">
+        {{- range .Pages }}
+        <li><a href="{{ .RelPermalink }}"{{ if eq . $here }} aria-current="page"{{ end }}><span>{{ .Title }}</span></a></li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
 
+    {{- partial "blog/follow-us.html" . -}}
+  </aside>
+</div>
 {{ end }}

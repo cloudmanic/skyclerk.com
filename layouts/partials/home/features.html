@@ -1,0 +1,81 @@
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  What Skyclerk does: the dashboard, then the four points with the ledger under them.
+*/ -}}
+<section class="band" id="features" style="padding-top: 0">
+  <div class="wrap">
+    <div class="split split-flip">
+      <div class="stack" style="--gap: 20px">
+        <h2 class="t-title">Real-time Bookkeeping</h2>
+        <p class="t-lead">Upon login, all you need is one quick glance to know how well your business is doing.</p>
+        <p><a class="more" href="https://app.skyclerk.com/register">Try Skyclerk for 15 days {{ partial "pen.html" "arrow" }}</a></p>
+      </div>
+
+      <div class="duo">
+        <div class="phone">
+          {{ partial "shot.html" (dict "name" "iphone-dashboard" "alt" "The Skyclerk dashboard on an iPhone, in the light look: You made $2,176.12 this year." "widths" (slice 320 520 760) "sizes" "(min-width: 900px) 230px, 40vw") }}
+        </div>
+        <div class="phone">
+          {{ partial "shot.html" (dict "name" "iphone-dashboard-dark" "alt" "The same dashboard in the dark look." "widths" (slice 320 520 760) "sizes" "(min-width: 900px) 230px, 40vw") }}
+        </div>
+        <div class="stage-note">
+          <span class="t-hand">light or dark</span>
+          {{ partial "pen.html" "pointer" }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top: 0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="t-title">A Better Way To Do Accounting</h2>
+      <p class="t-lead">Skyclerk gives you just what you need to keep track of your accounting by not complicating your life.</p>
+    </div>
+
+    <ul class="points">
+      <li>
+        {{ partial "blob.html" (dict "icon" "ledger") }}
+        <div>
+          <h3 class="t-card-title">Income &amp; Expense Tracking</h3>
+          <p class="t-body">Keep track of how much you are making right on your ledger dashboard. Keep the tax man happy by attaching a copy of every receipt.</p>
+        </div>
+      </li>
+      <li>
+        {{ partial "blob.html" (dict "icon" "users") }}
+        <div>
+          <h3 class="t-card-title">Unlimited Users</h3>
+          <p class="t-body">Share your Skyclerk account with as many people as you would like for no extra charge. Add bookkeepers, employees, and bussiness partners.</p>
+        </div>
+      </li>
+      <li>
+        {{ partial "blob.html" (dict "icon" "report") }}
+        <div>
+          <h3 class="t-card-title">Custom Reports</h3>
+          <p class="t-body">The ability to generate graphs of your entire financials with just a few clicks is priceless. That’s why we’ve dedicated an entire section to it.</p>
+        </div>
+      </li>
+      <li>
+        {{ partial "blob.html" (dict "icon" "invoice" "class" "blob-dashed") }}
+        <div>
+          <h3 class="t-card-title">Invoices Coming Soon!</h3>
+          <p class="t-body">It’s true! Soon enough you’ll be billing your clients right from Skyclerk. We’re stoked about it. And we hope you are, too.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="pair wide-shot">
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.skyclerk.com/ledger</span></div>
+        {{ partial "shot.html" (dict "name" "web-ledger" "alt" "The Skyclerk ledger in a web browser, with one entry open beside the list and its receipt attached." "widths" (slice 720 1280 2000) "sizes" "(min-width: 1200px) 1030px, 84vw") }}
+      </div>
+      <div class="phone">
+        {{ partial "shot.html" (dict "name" "iphone-reports" "alt" "A Skyclerk report on an iPhone: where the money went, by category." "widths" (slice 240 420 640) "sizes" "(min-width: 1200px) 245px, 20vw") }}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,6 +1,10 @@
-<div class="mt-5 mb-5">
-	Share on <a href="https://twitter.com/share?url={{ .Permalink }}&via=skyclerk" onclick="javascript:window.open(this.href,
-      '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=600');return false;">Twitter</a> and <a href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink }}"
-	 onclick="javascript:window.open(this.href,
-      '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=600');return false;">Facebook</a>.
-</div>
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  Links to share a post, under its text.
+*/ -}}
+<p class="share t-verb">
+  Share on <a class="link" href="https://twitter.com/share?url={{ .Permalink }}&via=skyclerk" target="_blank" rel="noopener">Twitter</a> and <a class="link" href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink }}" target="_blank" rel="noopener">Facebook</a>.
+</p>

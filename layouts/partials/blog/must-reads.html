@@ -1,14 +1,19 @@
-{{ if .Params.must_reads }}
-<div class="related-posts">
-	<h3 class="">Enjoyed this post? Here are some must reads.</h3>
-	<ul>
-		{{ range $row := .Params.must_reads }}
-		<li>
-			{{ with $.Site.GetPage $row }}
-			<a href="{{ .Permalink }}">{{ .Title }}</a>
-			{{ end }}
-		</li>
-		{{end}}
-	</ul>
-</div>
-{{end}}
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The posts a post names in `must_reads`, as a list under it.
+*/ -}}
+{{- with .Params.must_reads }}
+<section class="must-reads">
+  <h2 class="t-headline">Enjoyed this post? Here are some must reads.</h2>
+  <ul class="rows">
+    {{- range . }}
+    {{- with site.GetPage . }}
+    <li><a href="{{ .RelPermalink }}"><span class="t-name">{{ .Title }}</span>{{ partial "pen.html" "arrow" }}</a></li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

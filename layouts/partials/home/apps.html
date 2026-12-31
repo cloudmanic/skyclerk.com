@@ -1,0 +1,61 @@
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  Where Skyclerk runs: the web, iPhone and iPad today, and Android when it is done.
+*/ -}}
+<section class="band surface-hero" id="apps">
+  <div class="wrap">
+    <div class="split split-wide-left">
+      <div class="apps-shot">
+        <div class="tablet">
+          {{ partial "shot.html" (dict "name" "ipad-ledger" "alt" "The Skyclerk ledger on an iPad, with the menu down the left side." "widths" (slice 720 1280 1920) "sizes" "(min-width: 900px) 600px, 84vw") }}
+        </div>
+        <div class="phone">
+          {{ partial "shot.html" (dict "name" "iphone-entry" "alt" "One ledger entry on an iPhone, with its contact, category, labels, note and files." "widths" (slice 240 420 640) "sizes" "(min-width: 900px) 160px, 22vw") }}
+        </div>
+      </div>
+
+      <div class="stack" style="--gap: 20px">
+        <h2 class="t-title">Skyclerk on <span class="marked">every screen</span></h2>
+        <p class="t-lead">The same books on the web, on your iPhone and on your iPad.</p>
+
+        <ul class="platform-rows">
+          <li>
+            <div class="who">
+              {{ partial "blob.html" (dict "icon" "monitor") }}
+              <div>
+                <h3 class="t-name">Web app</h3>
+                <p class="t-small">Works in any browser, on any computer.</p>
+              </div>
+            </div>
+            <a class="pill" href="https://app.skyclerk.com">Open the web app</a>
+          </li>
+          <li>
+            <div class="who">
+              {{ partial "blob.html" (dict "icon" "phone") }}
+              <div>
+                <h3 class="t-name">iPhone &amp; iPad</h3>
+                <p class="t-small">One app for both.</p>
+              </div>
+            </div>
+            <a class="store-badge" href="https://apps.apple.com/us/app/skyclerk-bookkeeping-and-accounting/id483718116">
+              <img src="{{ "images/badges/app-store.svg" | relURL }}" width="138" height="46" alt="Download Skyclerk on the App Store" loading="lazy" />
+            </a>
+          </li>
+          <li>
+            <div class="who">
+              {{ partial "blob.html" (dict "icon" "robot" "class" "blob-dashed") }}
+              <div>
+                <h3 class="t-name">Android</h3>
+                <p class="t-small">We are building it now.</p>
+              </div>
+            </div>
+            <span class="soon-pill">coming soon</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

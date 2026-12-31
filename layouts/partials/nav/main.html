@@ -1,32 +1,37 @@
-<nav class="bg-white border-b border-gray-200">
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
 
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<div class="flex justify-between h-16">
-			<div class="flex">
-				<div class="flex-shrink-0 flex items-center">
-					<a href="{{ $.Site.BaseURL }}">
-						<img class="block lg:hidden h-8 w-auto" src="{{- (resources.Get "images/icon.png").Permalink -}}" alt="Skyclerk Logo" />
-						<img class="hidden lg:block h-8 w-auto" src="{{- (resources.Get "images/icon.png").Permalink -}}" alt="Skyclerk Logo" />
-					</a>
-				</div>
-				<div class="hidden sm:-my-px sm:ml-6 sm:flex main-links">
-					{{- partial "nav/links.html" . -}}
-				</div>
-			</div>
+  The menu at the top of the hero. On a narrow window the links fold away behind the menu button.
+*/ -}}
+{{- $home := "/" | relURL -}}
+{{- $blog := or (eq .Section "blog") (and (eq .Kind "term") (eq .Data.Plural "categories")) -}}
+{{- $support := or (eq .Section "support") (and (eq .Kind "term") (eq .Data.Plural "supportCategories")) -}}
+<nav class="nav wrap" data-nav aria-label="Main">
+  <a class="brand" href="{{ $home }}">
+    <img src="{{ "favicon.svg" | relURL }}" width="38" height="38" alt="" />
+    Skyclerk
+  </a>
 
-			<div class="hidden sm:ml-6 sm:flex sm:items-center">
-				<a href="https://app.skyclerk.com/register" class="btn">
-					Try for 15 days free
-				</a>
-			</div>
+  <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu">
+    <span class="sr-only">Menu</span>
+    {{ partial "icon.html" (dict "name" "menu" "class" "icon-open") }}
+    {{ partial "icon.html" (dict "name" "close" "class" "icon-close") }}
+  </button>
 
+  <div class="nav-menu" id="nav-menu">
+    <ul class="nav-links">
+      <li><a href="{{ $home }}#features">Features</a></li>
+      <li><a href="{{ $home }}#apps">Apps</a></li>
+      <li><a href="{{ $home }}#pricing">Pricing</a></li>
+      <li><a href="{{ "support/" | relURL }}"{{ if $support }} aria-current="page"{{ end }}>Support{{ if $support }}{{ partial "pen.html" "underline" }}{{ end }}</a></li>
+      <li><a href="{{ "blog/" | relURL }}"{{ if $blog }} aria-current="page"{{ end }}>Blog{{ if $blog }}{{ partial "pen.html" "underline" }}{{ end }}</a></li>
+    </ul>
 
-
-			<div class="-mr-2 flex items-center sm:hidden">
-				{{- partial "nav/hamburger-button.html" . -}}
-			</div>
-		</div>
-	</div>
-
-	{{- partial "nav/mobile-menu.html" . -}}
+    <div class="nav-actions">
+      <a class="nav-signin" href="https://app.skyclerk.com">Sign in</a>
+      <a class="pill pill-main pill-small" href="https://app.skyclerk.com/register">Try for 15 days free</a>
+    </div>
+  </div>
 </nav>

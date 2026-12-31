@@ -1,21 +1,44 @@
-<div class="hero">
-	<div class="cont">
-		<h2 class="title">
-			Accounting &amp Bookkeeping
-			<br />
-			<span>for {{ $.Param "for_call_out" }}</span>
-		</h2>
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
 
-		<p class="sub-title">
-			Skyclerk has made bookkeeping a breeze for over 10 years and counting. Sign up to make accounting easy again.
-		</p>
+  The opening of the home page: the headline, the sign-up button and the apps on their highlighter swipe.
+*/ -}}
+<div class="wrap home-hero">
+  <div class="home-hero-text">
+    <h1 class="t-display">Accounting &amp; Bookkeeping for <span class="marked">{{ $.Param "for_call_out" }}</span></h1>
 
-		<div class="cta">
-			<div class="mt-10 mb-5 md:mt-0 md:mb-0">
-				<a href="https://app.skyclerk.com/register" class="btn">
-					Try Skyclerk for 15 days
-				</a>
-			</div>
-		</div>
-	</div>
+    <p class="t-lead hero-lead">
+      Skyclerk has made bookkeeping a breeze for over 10 years and counting. Sign up to make accounting easy again.
+    </p>
+
+    <div class="home-hero-cta">
+      <a class="pill pill-main pill-big" href="https://app.skyclerk.com/register">Try Skyclerk for 15 days</a>
+      <a class="more" href="{{ .RelPermalink }}#features">See what it does {{ partial "pen.html" "arrow" }}</a>
+    </div>
+
+    <ul class="platforms" aria-label="Where Skyclerk runs">
+      <li>{{ partial "icon.html" (dict "name" "monitor") }} Web</li>
+      <li>{{ partial "icon.html" (dict "name" "phone") }} iPhone</li>
+      <li>{{ partial "icon.html" (dict "name" "tablet") }} iPad</li>
+      <li>{{ partial "icon.html" (dict "name" "robot") }} Android <span class="soon">coming soon</span></li>
+    </ul>
+  </div>
+
+  <div class="stage stage-hero">
+    <div class="stage-note">
+      <span class="t-hand">your year, at a glance</span>
+      {{ partial "pen.html" "pointer" }}
+    </div>
+
+    <div class="browser">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.skyclerk.com</span></div>
+      {{ partial "shot.html" (dict "name" "web-dashboard" "alt" "The Skyclerk dashboard in a web browser: profit for the year, a chart of every month and where the money went." "widths" (slice 720 1280 1920) "sizes" "(min-width: 980px) 600px, 88vw" "eager" true) }}
+    </div>
+
+    <div class="phone">
+      {{ partial "shot.html" (dict "name" "iphone-ledger" "alt" "The Skyclerk ledger on an iPhone: each entry with its contact, category, labels and amount." "widths" (slice 240 420 640) "sizes" "(min-width: 980px) 170px, 25vw" "eager" true) }}
+    </div>
+  </div>
 </div>

@@ -1,0 +1,26 @@
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  One post in a list of posts. Pass a dict with "page", and "lead" for the one post that opens the list.
+*/ -}}
+{{- $p := .page -}}
+<article class="post-card{{ if .lead }} post-card-lead{{ end }}">
+  <a class="thumb" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ $p.Params.image | relURL }}" alt="" {{ if .lead }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async" />
+  </a>
+
+  <div class="post-card-body">
+    {{- with $p.GetTerms "categories" }}
+    <p class="tags">
+      {{- range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+    </p>
+    {{- end }}
+
+    <h3 class="t-card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    <p class="t-body">{{ or $p.Description ($p.Summary | plainify | truncate 180) }}</p>
+
+    {{ partial "blog/byline.html" $p }}
+  </div>
+</article>

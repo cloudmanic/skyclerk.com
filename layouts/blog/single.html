@@ -1,56 +1,41 @@
-{{ define "main" }}
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
 
-<div class="min-h-screen bg-white">
-	{{- partial "nav/main.html" . -}}
+  One post of the blog.
+*/ -}}
+{{ define "hero" }}
+<div class="wrap hero-body">
+  <a class="crumb" href="{{ "blog/" | relURL }}">{{ partial "icon.html" (dict "name" "back") }} Blog</a>
+  <h1 class="t-title" style="max-width: 900px">{{ .Title }}</h1>
 
-	<div class="py-10">
-
-		<main>
-
-			<div class="blog">
-
-				<div class="cont">
-
-					<h1 class="text-2xl py-5 leading-7 font-semibold text-gray-900">{{ .Title }}</h1>
-
-					<div class="flex flex-row justify-between pb-6">
-
-						{{- partial (printf "blog/authors/%s.html" .Params.author) . -}}
-
-						{{ if .Params.categories }}
-						<p class="text-sm leading-5 font-medium text-gray-300 mr-40">
-							{{- range .Params.categories -}}
-							<a class="hover:underline" href="{{- "/blog/" | relLangURL -}}{{- . | urlize -}}">{{- . -}}</a>
-							{{- end -}}
-						</p>
-						{{end}}
-
-					</div>
-
-					<div class="blog-body">
-						{{ .Content }}
-						{{- partial "blog/footer-share.html" . -}}
-					</div>
-
-					{{- partial "blog/must-reads.html" . -}}
-				</div>
-
-				<div class="mt-5 lg:mt-0 lg:w-1/4 px-10">
-					{{- partial "blog/categories.html" . -}}
-					{{- partial "blog/ad.html" . -}}
-					{{- partial "blog/follow-us.html" . -}}
-				</div>
-
-			</div>
-
-		</main>
-
-	</div>
+  <div class="hero-meta" style="justify-content: flex-start; gap: 14px 28px; padding-top: 10px">
+    {{ partial "blog/byline.html" . }}
+    {{- with .GetTerms "categories" }}
+    <p class="tags">{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> {{ end }}</p>
+    {{- end }}
+  </div>
 </div>
+{{ end }}
 
+{{ define "main" }}
+<div class="wrap band band-tight article-layout">
+  <article>
+    <div class="prose">
+      {{ .Content }}
+    </div>
 
-{{- partial "footer-signup.html" . -}}
-{{- partial "footer.html" . -}}
+    <div style="max-width: 720px">
+      {{- partial "blog/footer-share.html" . -}}
+      {{- partial "blog/must-reads.html" . -}}
+    </div>
+  </article>
 
-
+  <aside class="side">
+    {{- partial "blog/categories.html" . -}}
+    {{- partial "blog/promo.html" . -}}
+    {{- partial "blog/follow-us.html" . -}}
+  </aside>
+</div>
 {{ end }}

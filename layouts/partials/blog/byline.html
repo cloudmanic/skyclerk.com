@@ -1,0 +1,19 @@
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  Who wrote a post and when. Call it with the post.
+*/ -}}
+{{- $author := index hugo.Data.authors (or .Params.author "spicer-matthews") -}}
+<div class="byline">
+  {{- with $author }}
+  <img class="avatar" src="{{ .image | relURL }}" width="44" height="44" alt="" loading="lazy" />
+  {{- end }}
+  <div>
+    {{- with $author }}
+    <a class="t-name" href="{{ .url }}" style="font-size: 16px">{{ .name }}</a>
+    {{- end }}
+    <time class="t-small" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+  </div>
+</div>

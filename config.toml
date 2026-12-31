@@ -1,9 +1,9 @@
 baseURL = "https://skyclerk.com/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Skyclerk Accounting & Bookkeeping"
 publishDir = "docs"
 disableHugoGeneratorInject = true
-disableKinds = ["taxonomyTerm"]
+disableKinds = ["taxonomy"]
 summaryLength = 20
 
 [params]

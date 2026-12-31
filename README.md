@@ -4,9 +4,24 @@ Public marketing site for Skyclerk.
 
 # Development Notes
 
-- `npx tailwindcss build assets/css/style.css -o assets/css/build.css`
-
 - `hugo server -D`
+
+There is no CSS build step. Hugo minifies and fingerprints `assets/css/site.css`.
+
+# Look and feel
+
+The site uses the "Marked Up" look of the Skyclerk apps: a printed paper form
+marked with a highlighter and a blue pen. Every colour, face and size is a token
+at the top of `assets/css/site.css`; the same tokens are in the web app
+(`app.skyclerk.com`) and the iOS app (`skyclerk-ios`). Change a token in all
+three places.
+
+- Fonts are in `static/fonts` (Fraunces and Caveat, both under the SIL Open Font
+  License).
+- App screenshots are in `assets/images/app`. `layouts/partials/shot.html`
+  resizes them, so put the full-size PNG there.
+- Pen marks are in `layouts/partials/pen.html`.
+- A colour scheme follows the visitor's device: light or dark.
 
 # Github Pages
 
@@ -28,8 +43,8 @@ notification. The server change is in the sibling `app.skyclerk.com` repository.
 Both repositories must be deployed to activate protection; deploy the marketing
 site first so its form supplies tokens before the backend starts requiring them.
 
-Run `npm test` for form lifecycle and submission tests and `hugo` to build the
-site. Build into a temporary destination when checking changes to avoid
+Run `npm test` for form lifecycle, submission and menu tests and
+`hugo --cleanDestinationDir` to build the site. Build into a temporary destination when checking changes to avoid
 overwriting unrelated work in `docs`.
 
 For browser checks, Cloudflare's public testing key

@@ -1,0 +1,18 @@
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  A screenshot of the apps from assets/images/app, resized for the widths it is shown at.
+  Pass a dict with "name", "alt", "widths" (a slice, smallest first) and "sizes". "eager" loads it at once,
+  for a picture that is on screen when the page opens.
+*/ -}}
+{{- $src := resources.Get (printf "images/app/%s.png" .name) -}}
+{{- $set := slice -}}
+{{- $last := false -}}
+{{- range .widths -}}
+  {{- $img := $src.Resize (printf "%dx webp q86 drawing" .) -}}
+  {{- $set = $set | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
+  {{- $last = $img -}}
+{{- end -}}
+<img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes }}" width="{{ $src.Width }}" height="{{ $src.Height }}" alt="{{ .alt }}"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async" />
