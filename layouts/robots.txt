@@ -1,0 +1,12 @@
+{{- /*
+  Date: 2027-01-01
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2027 Cloudmanic Labs, LLC. All rights reserved.
+
+  What a search engine may read. The folder of email templates is closed because those are not pages of the site.
+*/ -}}
+User-agent: *
+Allow: /
+Disallow: /images/emails/
+
+Sitemap: {{ "sitemap.xml" | absURL }}

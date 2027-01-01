@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Mobile Apps on Skyclerk Accounting &amp; Bookkeeping</title>
+    <title>Mobile Apps on Skyclerk</title>
     <link>https://skyclerk.com/supportcategories/mobile-apps/</link>
-    <description>Recent content in Mobile Apps on Skyclerk Accounting &amp; Bookkeeping</description>
+    <description>Recent content in Mobile Apps on Skyclerk</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 17 Jun 2019 20:18:58 -0700</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:00:00 -0800</lastBuildDate>
     <atom:link href="https://skyclerk.com/supportcategories/mobile-apps/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Is there a Skyclerk iPhone application?</title>
       <link>https://skyclerk.com/support/is-there-a-skyclerk-iphone-application/</link>
       <pubDate>Mon, 17 Jun 2019 20:18:58 -0700</pubDate>
       <guid>https://skyclerk.com/support/is-there-a-skyclerk-iphone-application/</guid>
-      <description>&lt;p&gt;Sure is!&lt;/p&gt;&#xA;&#xA;&lt;p&gt;&#xA;&#x9;You can download Skyclerk for IOS in the &lt;a href=&#34;https://apps.apple.com/us/app/skyclerk-bookkeeping-and-accounting/id483718116&#34;&gt;Apple App Store&lt;/a&gt;.&#xA;&lt;/p&gt;</description>
+      <description>&lt;p&gt;A new Skyclerk app for iPhone is on its way to the App Store. We rebuilt it as a true native app, and it is one app for both iPhone and iPad.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Is there a Skyclerk Android application?</title>
       <link>https://skyclerk.com/support/is-there-a-skyclerk-android-application/</link>
       <pubDate>Mon, 17 Jun 2019 20:17:58 -0700</pubDate>
       <guid>https://skyclerk.com/support/is-there-a-skyclerk-android-application/</guid>
-      <description>&lt;p&gt;Sure is!&lt;/p&gt;&#xA;&#xA;&lt;p&gt;&#xA;&#x9;You can download Skyclerk for Android in the &lt;a href=&#34;https://play.google.com/store/apps/details?id=com.cloudmanic.skyclerk&#34;&gt;Google App Store&lt;/a&gt;.&#xA;&lt;/p&gt;</description>
+      <description>&lt;p&gt;A new Skyclerk app for Android is on the way. We are building it now, and we will say so on &lt;a href=&#34;blog/&#34;&gt;our blog&lt;/a&gt; when it is ready.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Is there a Skyclerk iPad application?</title>
       <link>https://skyclerk.com/support/is-there-a-skyclerk-ipad-application/</link>
       <pubDate>Mon, 17 Jun 2019 20:17:58 -0700</pubDate>
       <guid>https://skyclerk.com/support/is-there-a-skyclerk-ipad-application/</guid>
-      <description>&lt;p&gt;&#xA;&#x9;We don’t have an iPad app. Instead, we recommend that you access Skyclerk from your iPad’s web browser app, just like you would on a computer. Our iPhone app can be used on an iPad, but the size and layout are designed specifically for an iPhone so&#xA;&#x9;it doesn’t look ideal on the larger iPad screen.&#xA;&lt;/p&gt;</description>
+      <description>&lt;p&gt;A new Skyclerk app for iPad is on its way to the App Store. It is one app for both iPhone and iPad. On an iPad, the menu sits down the left side and your books get the room they need.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

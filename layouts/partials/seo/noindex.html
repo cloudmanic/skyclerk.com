@@ -1,0 +1,11 @@
+{{- /*
+  Date: 2027-01-01
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2027 Cloudmanic Labs, LLC. All rights reserved.
+
+  Returns true for a page search engines must leave out: the 404 page, a page that sets `noindex`, and a
+  category of the help pages, which only repeats a list the support page already has.
+*/ -}}
+{{- $no := or (eq .Kind "404") (and (eq .Kind "term") (eq .Data.Plural "supportCategories")) -}}
+{{- if .Params.noindex }}{{ $no = true }}{{ end -}}
+{{- return $no -}}

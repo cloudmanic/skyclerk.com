@@ -20,7 +20,7 @@
 
   <div class="post-grid">
     {{- range $i, $p := .Pages }}
-    {{ partial "blog/card.html" (dict "page" $p "lead" (eq $i 0)) }}
+    {{ partial "blog/card.html" (dict "page" $p "lead" (eq $i 0) "level" 2) }}
     {{- end }}
   </div>
 </div>

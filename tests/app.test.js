@@ -19,8 +19,8 @@ const source = fs.readFileSync(path.join(__dirname, "../assets/js/app.js"), "utf
 
 // createForm provides controlled Vue, Cloudflare, DOM, and HTTP boundaries while
 // retaining the real support methods and mounted hook from the production bundle.
-function createForm({ hasForm = true, siteKey = "public-key" } = {}) {
-  const state = { scripts: [], posts: [], resets: [], options: null };
+function createForm({ hasForm = true, siteKey = "public-key", hasSearch = false } = {}) {
+  const state = { scripts: [], posts: [], resets: [], gets: [], options: null };
   // Default to a successful backend response; individual tests can replace this promise.
   state.response = Promise.resolve({ status: 204 });
   const container = {
@@ -47,6 +47,8 @@ function createForm({ hasForm = true, siteKey = "public-key" } = {}) {
     document: {
       // Return a script element whose asynchronous error handler tests can trigger.
       createElement: function() { return {}; },
+      // Report the search box only on the page that has one.
+      getElementById: function(id) { return hasSearch && id === "support-search" ? {} : null; },
       head: {
         // Record script loads so unrelated pages can be checked for unwanted downloads.
         appendChild: function(script) {
@@ -56,6 +58,11 @@ function createForm({ hasForm = true, siteKey = "public-key" } = {}) {
       }
     },
     axios: {
+      // Record downloads of the search index and answer with an empty one.
+      get: function(url) {
+        state.gets.push(url);
+        return Promise.resolve({ data: [] });
+      },
       // Capture the request contract and return only an in-process response.
       post: function(url, body, options) {
         // Preserve each request for duplicate-submit and token assertions.
@@ -72,7 +79,8 @@ function createForm({ hasForm = true, siteKey = "public-key" } = {}) {
         // Preserve the application's use of this across lifecycle and HTTP callbacks.
         app[name] = method.bind(app);
       }
-      // Run the real mounted hook after refs become available.
+      // Run the real lifecycle hooks in Vue's order, after refs become available.
+      options.created.call(app);
       options.mounted.call(app);
       return app;
     }
@@ -87,6 +95,14 @@ function createForm({ hasForm = true, siteKey = "public-key" } = {}) {
   state.app.contactMessage = "Please help with my account.";
   return state;
 }
+
+// The search index is a large file, so only the page with the search box may download it.
+test("downloads the search index only on the page with the search box", function() {
+  // The contact form has no search box and must not fetch the index.
+  assert.equal(createForm().gets.length, 0);
+  // The support front page has the search box and fetches the index once.
+  assert.deepEqual(createForm({ hasForm: false, hasSearch: true }).gets, ["index.json"]);
+});
 
 // Check conditional loading and the public key/action contract sent to Cloudflare.
 test("loads the explicit support widget only on the support form", function() {

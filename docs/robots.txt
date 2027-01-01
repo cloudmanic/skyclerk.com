@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /images/emails/
+
+Sitemap: https://skyclerk.com/sitemap.xml

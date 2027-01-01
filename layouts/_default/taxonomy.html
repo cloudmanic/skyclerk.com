@@ -34,7 +34,7 @@
 
   <div class="post-grid">
     {{- range .Pages }}
-    {{ partial "blog/card.html" (dict "page" .) }}
+    {{ partial "blog/card.html" (dict "page" . "level" 2) }}
     {{- end }}
   </div>
 </div>

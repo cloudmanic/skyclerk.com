@@ -1,15 +1,36 @@
 baseURL = "https://skyclerk.com/"
 locale = "en-us"
-title = "Skyclerk Accounting & Bookkeeping"
+title = "Skyclerk"
 publishDir = "docs"
 disableHugoGeneratorInject = true
 disableKinds = ["taxonomy"]
 summaryLength = 20
+enableRobotsTXT = true
 
 [params]
-  description = "A bookkeeping tool for freelancers and solo entrepreneurs. The fastest, simplest, most delightful accounting application on the market."
+  description = "Simple bookkeeping software for freelancers and solo entrepreneurs. Track income, expenses and receipts in minutes. $6 a month after a 15-day free trial."
   # Public Cloudflare widget key. The secret stays in the app server's environment.
   turnstileSiteKey = "0x4AAAAAAEulVSFH5SYrM-LP"
+
+  # Who Skyclerk is, for the structured data search engines read.
+  [params.company]
+    name = "Skyclerk"
+    legalName = "Cloudmanic Labs, LLC"
+    founded = "2010"
+    email = "help@skyclerk.com"
+    phone = "+1-503-756-1960"
+    street = "901 Brutscher Street, D112"
+    city = "Newberg"
+    region = "OR"
+    postalCode = "97132"
+    country = "US"
+    twitter = "@skyclerk"
+    sameAs = ["https://www.facebook.com/skyclerk", "https://twitter.com/skyclerk", "https://github.com/skyclerk"]
+
+  # What Skyclerk costs, in US dollars.
+  [params.price]
+    monthly = "6.00"
+    yearly = "60.00"
 
 [taxonomies]
   category = "categories"
@@ -20,3 +41,12 @@ summaryLength = 20
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
+
+# The pictures of the posts are in static/images. Mounting them as assets too lets Hugo resize them.
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/images"
+    target = "assets/images"

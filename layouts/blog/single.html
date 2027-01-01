@@ -23,7 +23,7 @@
 <div class="wrap band band-tight article-layout">
   <article>
     <div class="prose">
-      {{ .Content }}
+      {{ partial "content.html" . | safeHTML }}
     </div>
 
     <div style="max-width: 720px">

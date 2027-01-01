@@ -8,8 +8,6 @@
 */ -}}
 {{- $style := resources.Get "css/site.css" | minify | fingerprint -}}
 {{- $nav := resources.Get "js/nav.js" | minify | fingerprint -}}
-{{- $shareImg := resources.Get "images/skyclerk-share.png" -}}
-{{- $description := or .Description .Site.Params.description -}}
 {{- /* Only the support search and the contact form need Vue, so only they load it. */ -}}
 {{- $interactive := or (and (eq .Kind "section") (eq .Section "support")) (eq .Params.layout "contact-us") -}}
 <!DOCTYPE html>
@@ -17,9 +15,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{{ .Title }}</title>
+    {{ partial "seo/meta.html" . }}
     <base href="{{ .Site.BaseURL }}" />
-    <meta name="description" content="{{ $description }}" />
     <meta name="theme-color" content="#272f32" />
     <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="48x48" />
     <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" />
@@ -27,38 +24,9 @@
     <link rel="manifest" href="{{ "site.webmanifest" | relURL }}" />
     <link rel="preload" href="{{ "fonts/fraunces.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
+    <link rel="preconnect" href="https://plausible.io" />
 
-    <!-- open graph -->
-    <meta property="fb:app_id" content="406939203347484" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="{{ .Title }}" />
-    <meta property="og:description" content="{{ $description }}" />
-    <meta property="og:site_name" content="{{ .Site.Title }}" />
-    <meta property="og:url" content="{{ .Permalink }}" />
-    <meta property="og:locale" content="en" />
-    {{- $share := $shareImg.Permalink -}}
-    {{- with $.Param "image" }}{{ $share = . | absURL }}{{ end }}
-    <meta property="og:image" content="{{ $share }}" />
-    <meta property="og:image:secure_url" content="{{ $share }}" />
-
-    <!-- twitter -->
-    <meta name="twitter:site" content="@skyclerk" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image:src" content="{{ $share }}" />
-    <meta name="twitter:description" content="{{ $description }}" />
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-102266466-2"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "UA-102266466-2");
-    </script>
+    {{ partial "seo/schema.html" . }}
 
     <script defer data-domain="skyclerk.com" src="https://plausible.io/js/script.js"></script>
   </head>
@@ -83,10 +51,10 @@
     <script src="{{ $nav.RelPermalink }}" defer></script>
     {{- if $interactive }}
     {{- $js := resources.Get "js/app.js" | minify | fingerprint }}
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.0.0"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
-    <script src="{{ $js.RelPermalink }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.23.0/dist/axios.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.0.0/dist/fuse.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.min.js" defer></script>
+    <script src="{{ $js.RelPermalink }}" defer></script>
     {{- end }}
   </body>
 </html>

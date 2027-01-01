@@ -1,0 +1,17 @@
+{{- /*
+  Date: 2027-01-01
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2027 Cloudmanic Labs, LLC. All rights reserved.
+
+  Returns the picture a page shows when it is shared, as a dict with "url", "width", "height", "type" and "alt".
+  A post's own `image` is cut to the 1200 by 630 that social sites ask for; every other page gets the site's picture.
+*/ -}}
+{{- $img := resources.Get "images/skyclerk-share.png" -}}
+{{- $alt := "Skyclerk, bookkeeping software for freelancers and solo entrepreneurs." -}}
+{{- with .Params.image -}}
+  {{- with resources.Get (strings.TrimPrefix "/" .) -}}
+    {{- $img = .Fill "1200x630 jpg q82 Smart" -}}
+    {{- $alt = $.Title -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "url" $img.Permalink "width" $img.Width "height" $img.Height "type" $img.MediaType.Type "alt" $alt) -}}

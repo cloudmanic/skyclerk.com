@@ -1,0 +1,29 @@
+{{- /*
+  Date: 2027-01-01
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2027 Cloudmanic Labs, LLC. All rights reserved.
+
+  Returns the text of a page's <title>. A page sets `seo_title` to write its own; every other page gets its
+  title and the name of the site, so a search result always says whose page it is.
+*/ -}}
+{{- $brand := site.Title -}}
+{{- $out := printf "%s | %s" .Title $brand -}}
+{{- if .Params.seo_title -}}
+  {{- $out = .Params.seo_title -}}
+{{- else if eq .Kind "404" -}}
+  {{- $out = printf "Page Not Found | %s" $brand -}}
+{{- else if eq .Kind "term" -}}
+  {{- if eq .Data.Plural "supportCategories" -}}
+    {{- $out = printf "%s Help | %s Support" .Title $brand -}}
+  {{- else -}}
+    {{- $out = printf "%s Articles | %s Blog" .Title $brand -}}
+  {{- end -}}
+{{- else if and .IsPage (eq .Section "support") -}}
+  {{- $out = printf "%s | %s Support" .Title $brand -}}
+{{- else if and .IsPage (eq .Section "blog") -}}
+  {{- /* Search engines cut a title near 60 characters, so a long headline gives up the suffix first. */ -}}
+  {{- $out = printf "%s | %s Blog" .Title $brand -}}
+  {{- if gt (strings.RuneCount $out) 65 }}{{ $out = printf "%s | %s" .Title $brand }}{{ end -}}
+  {{- if gt (strings.RuneCount $out) 65 }}{{ $out = .Title }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

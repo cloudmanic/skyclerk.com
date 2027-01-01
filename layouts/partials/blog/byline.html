@@ -8,11 +8,15 @@
 {{- $author := index hugo.Data.authors (or .Params.author "spicer-matthews") -}}
 <div class="byline">
   {{- with $author }}
-  <img class="avatar" src="{{ .image | relURL }}" width="44" height="44" alt="" loading="lazy" />
+  {{ partial "picture.html" (dict "path" .image "class" "avatar" "display" 44 "ratio" 1.0 "sizes" "44px") }}
   {{- end }}
   <div>
     {{- with $author }}
-    <a class="t-name" href="{{ .url }}" style="font-size: 16px">{{ .name }}</a>
+    {{- if .url }}
+    <a class="t-name" href="{{ .url }}" rel="author noopener" style="font-size: 16px">{{ .name }}</a>
+    {{- else }}
+    <span class="t-name" style="font-size: 16px">{{ .name }}</span>
+    {{- end }}
     {{- end }}
     <time class="t-small" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
   </div>
