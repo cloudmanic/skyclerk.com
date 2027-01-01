@@ -20,8 +20,18 @@ three places.
   License).
 - App screenshots are in `assets/images/app`. `layouts/partials/shot.html`
   resizes them, so put the full-size PNG there.
+- Pictures for posts and help pages are in `static/images`. Hugo makes small
+  WebP copies of them (`layouts/partials/picture.html`), so put the full-size
+  file there.
 - Pen marks are in `layouts/partials/pen.html`.
 - A colour scheme follows the visitor's device: light or dark.
+
+# Search engines
+
+`layouts/partials/seo` makes the title, description, share picture and
+structured data of every page. A page can set `seo_title` and `description` in
+its front matter. `data/categories.toml` has the descriptions of the category
+pages.
 
 # Github Pages
 

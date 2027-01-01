@@ -1,0 +1,34 @@
+#
+# Date: 2027-01-01
+# Author: Spicer Matthews (spicer@skyclerk.com)
+# Copyright: 2027 Cloudmanic Labs, LLC. All rights reserved.
+#
+# What each category says about itself in a search result, by the name of the category.
+#
+
+["Business Ideas"]
+description = "Ideas for running a better small business, from how to price a job to where to park your car. Written by the team behind Skyclerk."
+
+["Company News"]
+description = "News from Skyclerk: new releases, price changes and what we are building next for freelancers and solo entrepreneurs."
+
+["Freelancing"]
+description = "Guides for freelancers: taxes, tools to manage your workload and how to find more clients. From the Skyclerk bookkeeping blog."
+
+["Interesting"]
+description = "Interesting reads for business owners from the Skyclerk blog, on work, family and life around running a small business."
+
+["Spotlight"]
+description = "Business Spotlight: the stories of small business owners who use Skyclerk, how they started and what they learned on the way."
+
+["Billing, Access, Settings"]
+description = "Skyclerk help articles about billing, signing in and your account settings."
+
+["Ledger Entries"]
+description = "Skyclerk help articles about ledger entries and currencies."
+
+["Mobile Apps"]
+description = "Skyclerk help articles about the iPhone, iPad and Android apps."
+
+["Snapclerk"]
+description = "Skyclerk help articles about Snap!Clerk, which turns a picture of a receipt into a ledger entry."

@@ -1,0 +1,21 @@
+{{- /*
+  Date: 2027-01-01
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2027 Cloudmanic Labs, LLC. All rights reserved.
+
+  Returns the text of a page's meta description: its own `description`, then what data/categories.toml says
+  about a category, then the opening of its text, then the description of the site. It is cut at 160
+  characters, because a search result shows no more.
+*/ -}}
+{{- $d := .Description -}}
+{{- if and (not $d) (eq .Kind "term") -}}
+  {{- with index hugo.Data.categories .Title }}{{ $d = .description }}{{ end -}}
+{{- end -}}
+{{- if and (not $d) (eq .Kind "404") -}}
+  {{- $d = "This page is not here. Go back to skyclerk.com to find bookkeeping software for freelancers and solo entrepreneurs." -}}
+{{- end -}}
+{{- if and (not $d) .IsPage -}}
+  {{- $d = .Summary | plainify | htmlUnescape -}}
+{{- end -}}
+{{- $d = replaceRE `\s+` " " (or $d site.Params.description) | strings.TrimSpace -}}
+{{- return (truncate 160 "…" $d) -}}

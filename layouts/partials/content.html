@@ -1,0 +1,31 @@
+{{- /*
+  Date: 2027-01-01
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2027 Cloudmanic Labs, LLC. All rights reserved.
+
+  Returns the text of a page with each plain <img> in it swapped for a small, lazy one that says its size,
+  so a post loads fast and does not jump as its pictures arrive. The first picture is not lazy, because it is
+  often on screen when the page opens. A picture from a shortcode already has all of this and is left alone.
+*/ -}}
+{{- $html := .Content -}}
+{{- $first := true -}}
+{{- range findRE `<img\b[^>]*>` $html | uniq -}}
+  {{- $tag := . -}}
+  {{- if not (findRE `\ssrcset=` $tag) -}}
+    {{- $attr := dict -}}
+    {{- range findRESubmatch `\s(src|alt|class|style|width)="([^"]*)"` $tag -}}
+      {{- $attr = merge $attr (dict (index . 1) (index . 2 | htmlUnescape)) -}}
+    {{- end -}}
+    {{- $args := dict "path" $attr.src "alt" $attr.alt "class" $attr.class "style" $attr.style "eager" $first "widths" (slice 480 720 1080 1440) "sizes" "(min-width: 800px) 720px, 92vw" -}}
+    {{- with $attr.width }}{{ $args = merge $args (dict "display" (int .) "sizes" (printf "%spx" .)) }}{{ end -}}
+    {{- $new := "" -}}
+    {{- if findRE `^(https?:)?//` $attr.src -}}
+      {{- $new = printf `<img src="%s" alt="%s"%s%s decoding="async" />` $attr.src (htmlEscape (or $attr.alt "")) (cond (not $attr.class) "" (printf ` class="%s"` $attr.class)) (cond $first "" ` loading="lazy"`) -}}
+    {{- else -}}
+      {{- $new = partial "picture.html" $args -}}
+    {{- end -}}
+    {{- $html = replace $html $tag $new -}}
+  {{- end -}}
+  {{- $first = false -}}
+{{- end -}}
+{{- return $html -}}

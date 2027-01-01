@@ -14,7 +14,7 @@
           <img src="{{ "favicon.svg" | relURL }}" width="38" height="38" alt="" loading="lazy" />
           Skyclerk
         </a>
-        <p>A bookkeeping tool for freelancers and solo entrepreneurs.</p>
+        <p>Simple bookkeeping software for freelancers and solo entrepreneurs.</p>
       </div>
 
       <div>
@@ -22,6 +22,7 @@
         <ul>
           <li><a href="{{ $home }}#features">Features</a></li>
           <li><a href="{{ $home }}#pricing">Pricing</a></li>
+          <li><a href="{{ "bookkeeping-and-accounting-for-realtors/" | relURL }}">For Realtors</a></li>
           <li><a href="https://app.skyclerk.com">Web app</a></li>
           <li><span class="foot-nolink">iPhone &amp; iPad</span><span class="soon">coming soon</span></li>
           <li><span class="foot-nolink">Android</span><span class="soon">coming soon</span></li>
@@ -49,7 +50,7 @@
     </div>
 
     <div class="foot-bottom">
-      <p>&copy; {{ now.Year }}. All rights reserved. Skyclerk is a <a href="https://cloudmanic.com">Cloudmanic Labs</a> company</p>
+      <p>&copy; {{ now.Year }}. All rights reserved. Skyclerk is a <a href="https://cloudmanic.com">Cloudmanic Labs</a> company.</p>
 
       <div class="foot-social">
         {{- partial "social.html" . -}}

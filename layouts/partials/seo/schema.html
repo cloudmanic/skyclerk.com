@@ -1,0 +1,133 @@
+{{- /*
+  Date: 2027-01-01
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2027 Cloudmanic Labs, LLC. All rights reserved.
+
+  The structured data of a page, which tells a search engine what the page is instead of leaving it to guess:
+  the company, the site, the page and its place in the site, and then the product, the post or the answer on it.
+*/ -}}
+{{- $company := site.Params.company -}}
+{{- $home := site.Home.Permalink -}}
+{{- $orgID := printf "%s#organization" $home -}}
+{{- $siteID := printf "%s#website" $home -}}
+{{- $pageID := printf "%s#webpage" .Permalink -}}
+{{- $description := partial "seo/description.html" . -}}
+{{- $share := partial "seo/share-image.html" . -}}
+{{- $stamp := "2006-01-02T15:04:05Z07:00" -}}
+{{- $blogTerm := and (eq .Kind "term") (eq .Data.Plural "categories") -}}
+{{- $supportTerm := and (eq .Kind "term") (eq .Data.Plural "supportCategories") -}}
+
+{{- $org := dict
+  "@type" "Organization"
+  "@id" $orgID
+  "name" $company.name
+  "legalName" $company.legalName
+  "url" $home
+  "logo" (dict "@type" "ImageObject" "url" ("icon-512.png" | absURL) "width" 512 "height" 512)
+  "foundingDate" $company.founded
+  "email" $company.email
+  "telephone" $company.phone
+  "address" (dict "@type" "PostalAddress" "streetAddress" $company.street "addressLocality" $company.city "addressRegion" $company.region "postalCode" $company.postalCode "addressCountry" $company.country)
+  "contactPoint" (dict "@type" "ContactPoint" "contactType" "customer support" "email" $company.email "telephone" $company.phone "url" ("support/contact-us/" | absURL) "availableLanguage" "English")
+  "sameAs" $company.sameAs
+-}}
+{{- $website := dict "@type" "WebSite" "@id" $siteID "url" $home "name" site.Title "description" site.Params.description "inLanguage" "en-US" "publisher" (dict "@id" $orgID) -}}
+
+{{- /* The path from the home page down to this page. */ -}}
+{{- $crumbs := slice (dict "name" "Home" "url" $home) -}}
+{{- if not .IsHome -}}
+  {{- if and (or (eq .Section "blog") $blogTerm) (ne .Kind "section") -}}
+    {{- $crumbs = $crumbs | append (dict "name" "Blog" "url" ("blog/" | absURL)) -}}
+  {{- else if and (or (eq .Section "support") $supportTerm) (ne .Kind "section") -}}
+    {{- $crumbs = $crumbs | append (dict "name" "Support" "url" ("support/" | absURL)) -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
+{{- end -}}
+{{- $items := slice -}}
+{{- range $i, $crumb := $crumbs -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $crumb.name "item" $crumb.url) -}}
+{{- end -}}
+
+{{- $pageType := "WebPage" -}}
+{{- if or (eq .Kind "section") (eq .Kind "term") }}{{ $pageType = "CollectionPage" }}{{ end -}}
+{{- if eq .Params.layout "contact-us" }}{{ $pageType = "ContactPage" }}{{ end -}}
+{{- $page := dict
+  "@type" $pageType
+  "@id" $pageID
+  "url" .Permalink
+  "name" (partial "seo/title.html" .)
+  "description" $description
+  "inLanguage" "en-US"
+  "isPartOf" (dict "@id" $siteID)
+  "about" (dict "@id" $orgID)
+  "primaryImageOfPage" (dict "@type" "ImageObject" "url" $share.url "width" $share.width "height" $share.height)
+-}}
+{{- if gt (len $crumbs) 1 -}}
+  {{- $page = merge $page (dict "breadcrumb" (dict "@id" (printf "%s#breadcrumb" .Permalink))) -}}
+{{- end -}}
+
+{{- $graph := slice $org $website $page -}}
+{{- if gt (len $crumbs) 1 -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" .Permalink) "itemListElement" $items) -}}
+{{- end -}}
+
+{{- /* The home page, and each copy of it for one trade, is about the product and its price. */ -}}
+{{- if or .IsHome (eq .Type "home") -}}
+  {{- $register := "https://app.skyclerk.com/register" -}}
+  {{- $graph = $graph | append (dict
+    "@type" "SoftwareApplication"
+    "@id" (printf "%s#software" $home)
+    "name" site.Title
+    "url" $home
+    "description" site.Params.description
+    "applicationCategory" "BusinessApplication"
+    "applicationSubCategory" "Bookkeeping and accounting software"
+    "operatingSystem" "Web browser"
+    "image" $share.url
+    "featureList" (slice "Income and expense tracking" "Receipt scanning with Snap!Clerk" "Custom reports and income statements" "Unlimited users" "Unlimited contacts, storage and ledger entries" "Light and dark mode")
+    "offers" (slice
+      (dict "@type" "Offer" "name" "Skyclerk Premium, monthly" "price" site.Params.price.monthly "priceCurrency" "USD" "url" $register "availability" "https://schema.org/InStock")
+      (dict "@type" "Offer" "name" "Skyclerk Premium, yearly" "price" site.Params.price.yearly "priceCurrency" "USD" "url" $register "availability" "https://schema.org/InStock")
+    )
+    "publisher" (dict "@id" $orgID)
+  ) -}}
+{{- end -}}
+
+{{- /* One post of the blog. */ -}}
+{{- if and .IsPage (eq .Section "blog") -}}
+  {{- $post := dict
+    "@type" "BlogPosting"
+    "@id" (printf "%s#article" .Permalink)
+    "headline" .Title
+    "description" $description
+    "image" (slice $share.url)
+    "datePublished" (.Date.Format $stamp)
+    "dateModified" (.Lastmod.Format $stamp)
+    "wordCount" .WordCount
+    "inLanguage" "en-US"
+    "mainEntityOfPage" (dict "@id" $pageID)
+    "isPartOf" (dict "@id" $siteID)
+    "publisher" (dict "@id" $orgID)
+  -}}
+  {{- with .GetTerms "categories" -}}
+    {{- $sections := slice -}}
+    {{- range . }}{{ $sections = $sections | append .LinkTitle }}{{ end -}}
+    {{- $post = merge $post (dict "articleSection" $sections) -}}
+  {{- end -}}
+  {{- with index hugo.Data.authors (or .Params.author "spicer-matthews") -}}
+    {{- $person := dict "@type" "Person" "name" .name -}}
+    {{- with .url }}{{ $person = merge $person (dict "url" .) }}{{ end -}}
+    {{- $post = merge $post (dict "author" $person) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $post -}}
+{{- end -}}
+
+{{- /* A help article asks one question in its title and answers it in its description. */ -}}
+{{- if and .IsPage (eq .Section "support") (strings.HasSuffix .Title "?") .Description -}}
+  {{- $graph = $graph | append (dict
+    "@type" "FAQPage"
+    "@id" (printf "%s#faq" .Permalink)
+    "mainEntity" (slice (dict "@type" "Question" "name" .Title "acceptedAnswer" (dict "@type" "Answer" "text" $description)))
+  ) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

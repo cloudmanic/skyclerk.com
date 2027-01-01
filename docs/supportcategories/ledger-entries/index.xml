@@ -1,26 +1,19 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Ledger Entries on Skyclerk Accounting &amp; Bookkeeping</title>
+    <title>Ledger Entries on Skyclerk</title>
     <link>https://skyclerk.com/supportcategories/ledger-entries/</link>
-    <description>Recent content in Ledger Entries on Skyclerk Accounting &amp; Bookkeeping</description>
+    <description>Recent content in Ledger Entries on Skyclerk</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 17 Jun 2019 20:17:58 -0700</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:00:00 -0800</lastBuildDate>
     <atom:link href="https://skyclerk.com/supportcategories/ledger-entries/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>How to change your currency?</title>
+      <title>How do I change my currency?</title>
       <link>https://skyclerk.com/support/how-to-change-your-currency/</link>
       <pubDate>Mon, 17 Jun 2019 20:17:58 -0700</pubDate>
       <guid>https://skyclerk.com/support/how-to-change-your-currency/</guid>
-      <description>&lt;p&gt;Skyclerk supports many different currencies. Currently, you can only update your currency via our &lt;a href=&#34;https://app.skyclerk.com&#34;&gt;web application&lt;/a&gt; (mobile does not support currency settings). To select your preferred currency please&#xA;&#x9;following the directions below. &lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>How do I import my ledger from a CSV?</title>
-      <link>https://skyclerk.com/support/how-do-i-import-ledger-entries-from-a-csv-file/</link>
-      <pubDate>Mon, 17 Jun 2019 20:10:58 -0700</pubDate>
-      <guid>https://skyclerk.com/support/how-do-i-import-ledger-entries-from-a-csv-file/</guid>
-      <description>&lt;p&gt;One of the most useful &lt;a href=&#34;http://skyclerk.cloudmanic.com&#34;&gt;Skyclerk&lt;/a&gt; features for new users is the ability to import past ledger entries via a CSV file. Most accounting systems, banks, and spreadsheets allow you to export transactions as&#xA;&#x9;a CSV file. Once you have a CSV file it is very easy to import your ledger entries into Skyclerk by following these steps:&lt;/p&gt;</description>
+      <description>&lt;p&gt;Skyclerk supports many currencies. Only the owner of an account can change its currency. To select yours, do these steps in the &lt;a href=&#34;https://app.skyclerk.com&#34;&gt;web app&lt;/a&gt;:&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

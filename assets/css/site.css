@@ -1256,13 +1256,13 @@ a.tag:hover {
   gap: 8px;
   margin-top: 18px;
 }
-.post-card h3 {
+.post-card .t-card-title {
   margin-top: 10px;
 }
-.post-card h3 a {
+.post-card .t-card-title a {
   text-decoration: none;
 }
-.post-card h3 a:hover {
+.post-card .t-card-title a:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
@@ -1287,7 +1287,7 @@ a.tag:hover {
   .post-card-lead .tags {
     margin-top: 0;
   }
-  .post-card-lead h3 {
+  .post-card-lead .t-card-title {
     font-size: clamp(30px, 2.4vw, 40px);
     font-weight: 900;
     line-height: 1.06;

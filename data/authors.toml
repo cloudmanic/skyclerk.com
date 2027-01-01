@@ -3,7 +3,7 @@
 # Author: Spicer Matthews (spicer@skyclerk.com)
 # Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
 #
-# The people who write the blog, by the `author` key of a post.
+# The people who write the blog, by the `author` key of a post. An author without a `url` is shown without a link.
 #
 
 [spicer-matthews]
@@ -18,7 +18,6 @@ image = "images/users/abby-bull.jpeg"
 
 [emily-bezak]
 name = "Emily Bezak"
-url = "https://www.emilybezak.com"
 image = "images/users/emily-bezak.png"
 
 [carolina-matthews]

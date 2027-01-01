@@ -255,8 +255,10 @@ var app = new Vue({
 
   // Called when this fires up.
   created: function() {
-    // Some day make it so we only load this if we need it.
-    this.loadSiteIndex();
+    // Only the search box reads the index, so a page without one does not download it.
+    if (document.getElementById("support-search")) {
+      this.loadSiteIndex();
+    }
   }
 });
 

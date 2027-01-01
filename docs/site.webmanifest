@@ -1,7 +1,7 @@
 {
   "name": "Skyclerk",
   "short_name": "Skyclerk",
-  "description": "A bookkeeping tool for freelancers and solo entrepreneurs.",
+  "description": "Simple bookkeeping software for freelancers and solo entrepreneurs.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#272f32",

@@ -3,12 +3,21 @@
   Author: Spicer Matthews (spicer@skyclerk.com)
   Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
 
-  One post in a list of posts. Pass a dict with "page", and "lead" for the one post that opens the list.
+  One post in a list of posts. Pass a dict with "page", "lead" for the one post that opens the list, and
+  "level" for the heading of the card: 2 where the cards come right under the page's title, 3 (the default)
+  where a section heading stands between.
 */ -}}
 {{- $p := .page -}}
+{{- $level := .level | default 3 -}}
+{{- $sizes := "(min-width: 1020px) 380px, (min-width: 680px) 46vw, 92vw" -}}
+{{- $widths := slice 400 800 -}}
+{{- if .lead -}}
+  {{- $sizes = "(min-width: 1020px) 680px, (min-width: 680px) 46vw, 92vw" -}}
+  {{- $widths = slice 400 800 1360 -}}
+{{- end -}}
 <article class="post-card{{ if .lead }} post-card-lead{{ end }}">
   <a class="thumb" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
-    <img src="{{ $p.Params.image | relURL }}" alt="" {{ if .lead }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async" />
+    {{ partial "picture.html" (dict "path" $p.Params.image "widths" $widths "sizes" $sizes "ratio" 0.625 "eager" .lead "priority" .lead) }}
   </a>
 
   <div class="post-card-body">
@@ -18,8 +27,8 @@
     </p>
     {{- end }}
 
-    <h3 class="t-card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
-    <p class="t-body">{{ or $p.Description ($p.Summary | plainify | truncate 180) }}</p>
+    {{ printf "<h%d" $level | safeHTML }} class="t-card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ printf "</h%d>" $level | safeHTML }}
+    <p class="t-body">{{ partial "seo/description.html" $p }}</p>
 
     {{ partial "blog/byline.html" $p }}
   </div>

@@ -1,0 +1,40 @@
+{{- /*
+  Date: 2027-01-01
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2027 Cloudmanic Labs, LLC. All rights reserved.
+
+  A picture from assets or static/images, made small enough for the place it is shown in.
+  Pass a dict with "path", "alt", "widths" (a slice, smallest first) and "sizes". The rest is optional:
+  "ratio" cuts it to one shape (height divided by width), "display" is the width in pixels of a picture that
+  is always shown at one size, "class" and "style" go on the tag, "eager" loads it at once and "priority"
+  tells the browser it is the main picture of the page.
+*/ -}}
+{{- $res := resources.Get (strings.TrimPrefix "/" .path) -}}
+{{- $alt := .alt | default "" -}}
+{{- $attrs := printf `%s%s` (cond (not .class) "" (printf ` class="%s"` .class)) (cond (not .style) "" (printf ` style="%s"` .style)) -}}
+{{- if and $res (reflect.IsImageResourceProcessable $res) -}}
+  {{- $widths := .widths -}}
+  {{- with .display }}{{ $widths = slice . (mul . 2) }}{{ end -}}
+  {{- /* A picture is never made wider than its file, because that adds bytes and no detail. */ -}}
+  {{- $fit := slice -}}
+  {{- range $widths }}{{ if le . $res.Width }}{{ $fit = $fit | append . }}{{ end }}{{ end -}}
+  {{- if not $fit }}{{ $fit = slice $res.Width }}{{ end -}}
+  {{- $set := slice -}}
+  {{- $last := false -}}
+  {{- range $fit -}}
+    {{- $img := false -}}
+    {{- if $.ratio -}}
+      {{- $img = $res.Fill (printf "%dx%d webp q80 Center" . (int (math.Round (mul . $.ratio)))) -}}
+    {{- else -}}
+      {{- $img = $res.Resize (printf "%dx webp q80" .) -}}
+    {{- end -}}
+    {{- $set = $set | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
+    {{- $last = $img -}}
+  {{- end -}}
+  {{- $w := $last.Width -}}
+  {{- $h := $last.Height -}}
+  {{- with .display }}{{ $h = int (math.Round (div (mul (float .) $last.Height) $last.Width)) }}{{ $w = . }}{{ end -}}
+  <img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes }}" width="{{ $w }}" height="{{ $h }}" alt="{{ $alt }}"{{ $attrs | safeHTMLAttr }}{{ if .eager }}{{ if .priority }} fetchpriority="high"{{ end }}{{ else }} loading="lazy"{{ end }} decoding="async" />
+{{- else -}}
+  <img src="{{ .path | relURL }}" alt="{{ $alt }}"{{ $attrs | safeHTMLAttr }}{{ if not .eager }} loading="lazy"{{ end }} decoding="async" />
+{{- end -}}

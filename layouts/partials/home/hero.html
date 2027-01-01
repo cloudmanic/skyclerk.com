@@ -10,7 +10,7 @@
     <h1 class="t-display">Accounting &amp; Bookkeeping for <span class="marked">{{ $.Param "for_call_out" }}</span></h1>
 
     <p class="t-lead hero-lead">
-      Skyclerk has made bookkeeping a breeze for over 10 years and counting. Sign up to make accounting easy again.
+      {{ with .Params.lead }}{{ . }}{{ else }}Skyclerk has made bookkeeping a breeze for over 15 years and counting. Sign up to make accounting easy again.{{ end }}
     </p>
 
     <div class="home-hero-cta">
