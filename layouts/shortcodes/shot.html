@@ -1,0 +1,27 @@
+{{- /*
+  Date: 2026-12-31
+  Author: Spicer Matthews (spicer@skyclerk.com)
+  Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  A screenshot inside a post, in the frame of the device it was taken on.
+  Give it "name" (a picture of the apps in assets/images/app) or "src" (any other picture in assets), "alt",
+  and "frame": browser, phone or tablet. "bar" is the address a browser frame shows.
+*/ -}}
+{{- $frame := .Get "frame" | default "browser" -}}
+{{- $path := or (.Get "src") (printf "images/app/%s.png" (.Get "name")) -}}
+{{- $widths := slice 720 1080 1440 -}}
+{{- $sizes := "(min-width: 800px) 720px, 92vw" -}}
+{{- if eq $frame "phone" -}}
+  {{- $widths = slice 240 420 640 -}}
+  {{- $sizes = "(min-width: 800px) 200px, 28vw" -}}
+{{- end -}}
+{{- /* A picture is never made wider than its file, because that adds bytes and no detail. */ -}}
+{{- $full := (resources.Get $path).Width -}}
+{{- $fit := slice -}}
+{{- range $widths }}{{ if le . $full }}{{ $fit = $fit | append . }}{{ end }}{{ end -}}
+<div class="{{ $frame }}">
+  {{- if eq $frame "browser" }}
+  <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ .Get "bar" | default "app.skyclerk.com" }}</span></div>
+  {{- end }}
+  {{ partial "shot.html" (dict "src" $path "alt" (.Get "alt") "widths" $fit "sizes" $sizes) }}
+</div>

@@ -3,11 +3,12 @@
   Author: Spicer Matthews (spicer@skyclerk.com)
   Copyright: 2026 Cloudmanic Labs, LLC. All rights reserved.
 
-  A screenshot of the apps from assets/images/app, resized for the widths it is shown at.
-  Pass a dict with "name", "alt", "widths" (a slice, smallest first) and "sizes". "eager" loads it at once,
-  for a picture that is on screen when the page opens.
+  A screenshot, resized for the widths it is shown at.
+  Pass a dict with "name" (a picture of the apps in assets/images/app) or "src" (any other picture in assets),
+  "alt", "widths" (a slice, smallest first) and "sizes". "eager" loads it at once, for a picture that is on
+  screen when the page opens.
 */ -}}
-{{- $src := resources.Get (printf "images/app/%s.png" .name) -}}
+{{- $src := resources.Get (or .src (printf "images/app/%s.png" .name)) -}}
 {{- $set := slice -}}
 {{- $last := false -}}
 {{- range .widths -}}
